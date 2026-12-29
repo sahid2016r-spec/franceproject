@@ -1,2 +1,6 @@
 /data/bookings.json
 /includes/password.local.php
+/.wrangler/
+/.dev.vars
+/.env
+/node_modules/

@@ -1,0 +1,41 @@
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const read=name=>readFileSync(new URL(name,import.meta.url),'utf8');
+const source=read('index.js').replace("import home from './home.html';",()=> 'const home='+JSON.stringify(read('home.html'))+';');
+const {default:worker}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+const sql=new DatabaseSync(':memory:');
+const env={ADMIN_PASSWORD:crypto.randomUUID(),DB:{prepare(query){
+ const stmt=sql.prepare(query);
+ let params=[];
+ return {bind(...values){params=values;return this},run:()=>stmt.run(...params),first:()=>stmt.get(...params),all:()=>({results:stmt.all(...params)})};
+}}};
+const origin='https://test.example';
+const cookies=new Map();
+async function visit(path,status,data){
+ const response=await worker.fetch(new Request(origin+path,{headers:{Origin:origin,Cookie:[...cookies].map(pair=>pair.join('=')).join('; ')},...(data?{method:'POST',body:new URLSearchParams(data)}:{})}),env);
+ for(const c of response.headers.getSetCookie())cookies.set(...c.split(';')[0].split('='));
+ const body=await response.text();
+ assert.equal(response.status,status,path+' '+body.slice(0,80));
+ return body;
+}
+const home=await visit('/',200);
+const csrf=cookies.get('__Host-csrf');
+assert.ok(home.includes(csrf)&&home.includes('book.php')&&!home.includes('<?php'));
+const form={csrf,journey_type:'Round trip',transfer_service:'cdg-disney',pickup_country:'France',dropoff_country:'France',pickup_location:'Airport',dropoff_location:'Hotel',pickup_date:'2099-01-01',pickup_time:'23:00',return_date:'2099-01-02',return_time:'12:00',arrival_number:'TEST',passengers:9,adults:9,vehicle:'Van',first_name:'<Test>',last_name:'Example',phone:'1234',email:'test@example.org',payment_method:'Card to driver'};
+await visit('/book.php',403,{...form,csrf:'bad'});
+await visit('/book.php',422,{...form,pickup_date:'2000-01-01'});
+const receipt=await visit('/book.php',200,form);
+assert.ok(receipt.includes('€375')&&receipt.includes('&lt;Test&gt;'));
+const id=receipt.match(/DCG-\d+-[A-F0-9]+/)[0];
+await visit('/admin/dashboard.php',303);
+await visit('/admin/',401,{csrf,password:'bad'});
+await visit('/admin/',303,{csrf,password:env.ADMIN_PASSWORD});
+assert.ok((await visit('/admin/dashboard.php',200)).includes(id));
+await visit('/admin/update.php',303,{csrf,id,status:'Confirmed'});
+assert.ok((await visit('/admin/view.php?id='+id,200)).includes('Send confirmation'));
+assert.ok((await visit('/admin/tomorrow-report.php?date=2099-01-01',200)).includes(id));
+await visit('/admin/trip-sheet.php?id='+id,200);
+await visit('/admin/logout.php',303,{csrf});
+await visit('/admin/view.php?id='+id,303);
+console.log('Worker flow passed');
