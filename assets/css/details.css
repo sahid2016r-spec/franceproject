@@ -1,0 +1,17 @@
+.service-details{padding:105px 5vw;background:#fff}
+.detail-grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.detail-grid article{padding:30px;border:1px solid #e2e6e8;background:#fff}
+.detail-icon{display:grid;place-items:center;width:54px;height:54px;margin-bottom:20px;border-radius:50%;background:#fff1ee;color:#ee715b;font:700 24px 'DM Sans'}
+.star-icon{color:#f3b83f;font-size:31px}.tv-icon{font-size:20px}
+.detail-grid h3{font:24px 'Playfair Display';margin:0 0 10px}.detail-grid p,.detail-note{color:#66717d;line-height:1.7}
+.detail-note{max-width:900px;margin:30px auto 0;text-align:center;font-size:13px}.detail-note b{color:#15263a}
+.reservation-mode{max-width:420px;margin:0 auto 28px}.reservation-mode label{display:grid;gap:8px;font-size:12px;font-weight:700;color:#344356}.reservation-mode select{width:100%;border:1px solid #dce1e5;background:#fff;padding:14px 13px;font:14px 'DM Sans';color:#15263a;border-radius:2px}
+.conditional-address[hidden]{display:none}.booking-card .return-fields[hidden]{display:none!important}
+.booking-card label:has(#transferService){display:none}
+.booking-wrap{background:var(--cream)}.booking-card{background:var(--navy);color:#fff}.booking-card label{color:#fff}.booking-card .step-title small,.booking-card .field-help{color:#b8c5cf}.booking-card .text-button{color:#fff}.booking-card .trip-switch{background:#163652}.booking-card .return-fields{background:#102f4c}.booking-card .passenger-summary{color:#66717d!important}.booking-card .luggage-summary{background:#eaf7f1}
+.passenger-summary{grid-column:1/-1!important;padding:14px 16px;background:#f7f2e9;color:#66717d!important;font-weight:600!important;line-height:1.5}
+.luggage-summary{grid-column:1/-1;padding:12px 16px;background:#eef7f3;color:#159565;font-size:13px;font-weight:700;border-left:3px solid #159565}.live-change{animation:liveUpdate .45s ease}.conditional-address{overflow:hidden;transition:opacity .35s ease,transform .35s ease,max-height .35s ease}.conditional-address:not([hidden]){max-height:120px;opacity:1;transform:translateY(0)}.conditional-address[hidden]{max-height:0;opacity:0;transform:translateY(-8px)}
+@keyframes liveUpdate{0%{transform:scale(.98);opacity:.55}60%{transform:scale(1.02)}100%{transform:scale(1);opacity:1}}
+#groupVehicleNotice:not([hidden]){animation:liveUpdate .5s ease}
+@media(max-width:900px){.detail-grid{grid-template-columns:1fr 1fr}.service-details{padding:75px 20px}}
+@media(max-width:480px){.detail-grid{grid-template-columns:1fr}}

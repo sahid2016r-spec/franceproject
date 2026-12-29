@@ -1,0 +1,143 @@
+/* DISNEYLUXE clay theme: soft surfaces, rounded controls and tactile depth. */
+:root {
+  --clay-bg: #eef1f7;
+  --clay-surface: #eceef3;
+  --clay-lilac: #e2e4ee;
+  --clay-blue: #6b78d6;
+  --clay-blue-dark: #4654aa;
+  --clay-orange: #e79a54;
+  --clay-orange-dark: #c87532;
+  --clay-ink: #24304d;
+  --clay-muted: #71809c;
+  --clay-shadow: 14px 14px 28px rgba(163, 174, 199, .42), -7px -7px 15px rgba(255, 255, 255, .28);
+  --clay-shadow-small: 7px 7px 16px rgba(163, 174, 199, .34), -4px -4px 10px rgba(255, 255, 255, .24);
+}
+
+body { background: var(--clay-bg); color: var(--clay-ink); }
+.site-header, .site-header.scrolled { background: #071b2f; border-bottom: 0; backdrop-filter: blur(14px); }
+.page-progress { background: linear-gradient(90deg, #d47d38, #f0ae68) !important; }
+.nav-cta { border: 0; background: #e7e9ef; color: var(--clay-ink); box-shadow: var(--clay-shadow-small); }
+.hero { min-height: 700px; }
+.hero-shade { background: linear-gradient(90deg, rgba(9, 24, 49, .88), rgba(27, 40, 81, .48) 54%, rgba(36, 46, 83, .1)); }
+.hero-content { max-width: 760px; }
+.hero h1 { text-shadow: 0 8px 24px rgba(7, 27, 47, .22); }
+.hero-actions .button, .button { border-radius: 18px; background: var(--clay-orange); color: #fff; box-shadow: 8px 8px 18px rgba(181, 111, 50, .28), -4px -4px 10px rgba(255, 255, 255, .18); }
+.hero-actions .button:first-child, .reservation-submit .button { background: linear-gradient(145deg, #f0ae68, #d47d38); color: #fff; }
+.button:hover { transform: translateY(-3px); box-shadow: 10px 12px 22px rgba(181, 111, 50, .32), -4px -4px 10px rgba(255, 255, 255, .18); }
+.button.ghost { background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .55); }
+
+.booking-wrap, .faq { background: var(--clay-bg); }
+.section-heading h2, .section-heading > p:last-child, .price-note, .detail-note { color: var(--clay-ink); }
+.booking-card { border: 1px solid rgba(231, 154, 84, .28); border-radius: 30px; background: var(--clay-surface); box-shadow: var(--clay-shadow); }
+.reservation-card { background: #071b2f; color: #fff; border-color: rgba(231, 154, 84, .58); }
+.reservation-card:before { border-radius: 30px 30px 0 0; background: linear-gradient(90deg, #747fdb, #b1b7ef, #747fdb); }
+.reservation-card .form-step { background: var(--clay-surface); border: 1px solid rgba(231, 154, 84, .2); border-radius: 24px; color: var(--clay-ink); box-shadow: var(--clay-shadow-small); }
+.reservation-card .step-title { border-bottom-color: rgba(92, 105, 157, .18); }
+.reservation-card .step-title > span { background: linear-gradient(145deg, #8792e5, #5a68c1); color: #fff; box-shadow: var(--clay-shadow-small); }
+.reservation-card .step-title b, .reservation-card .route-panel-heading b { color: var(--clay-ink); }
+.reservation-card .step-title small, .reservation-card .route-panel-heading small { color: var(--clay-muted); }
+.reservation-card .field-help,
+.reservation-card .hotel-dropdown-note,
+.reservation-card .route-fare-preview span,
+.reservation-card .seat-policy small,
+.reservation-card .fare-box small { color: #596883 !important; font-weight: 600; opacity: 1; }
+.reservation-card .field-help { display: block; font-size: 11px; line-height: 1.4; }
+.reservation-card .hotel-dropdown-note { color: #53617d !important; }
+.reservation-card .fare-box small { color: #d8defb !important; }
+.reservation-card .passenger-summary { color: #465574 !important; font-weight: 700; }
+.reservation-card .form-grid { background: #e2e4ee; border: 0; border-radius: 18px; }
+.reservation-card .form-grid > label, .reservation-card label { color: var(--clay-ink) !important; }
+.reservation-card input, .reservation-card select, .reservation-card textarea,
+.reservation-card .form-grid > label > input, .reservation-card .form-grid > label > select { border: 0; border-radius: 14px; background: #eef0f4 !important; color: var(--clay-ink) !important; box-shadow: inset 3px 3px 7px rgba(174, 183, 207, .3), inset -3px -3px 7px rgba(255, 255, 255, .42); }
+.reservation-card input:focus, .reservation-card select:focus, .reservation-card textarea:focus { border: 2px solid var(--clay-orange); box-shadow: 0 0 0 4px rgba(231, 154, 84, .16), inset 2px 2px 6px rgba(174, 183, 207, .25); }
+.reservation-card .route-panel { background: var(--clay-surface); border: 0; border-radius: 20px; box-shadow: var(--clay-shadow-small); }
+.reservation-card .route-panel-heading { border-bottom-color: rgba(92, 105, 157, .16); }
+.reservation-card .route-panel-heading > span, .reservation-diagram-node > span { background: #d9dcf4; color: var(--clay-blue-dark); }
+.reservation-card .form-grid > label.passenger-summary, .reservation-card .luggage-summary { background: #dfe3f6 !important; color: var(--clay-blue-dark) !important; border: 0; border-radius: 14px; }
+.reservation-diagram { background: #e2e5f4; border: 0; border-radius: 18px; box-shadow: var(--clay-shadow-small); }
+.reservation-diagram-node b { color: var(--clay-ink); }
+.reservation-diagram-node small { color: var(--clay-muted); }
+.reservation-diagram-arrow { color: var(--clay-blue); }
+.reservation-card .vehicle-options label > span { background: var(--clay-surface); border: 0; border-radius: 18px; color: var(--clay-ink); box-shadow: var(--clay-shadow-small); }
+.reservation-card .vehicle-options input:checked + span { border: 2px solid var(--clay-orange); background: #fff2e5; box-shadow: var(--clay-shadow); }
+.reservation-card .seat-policy, .group-vehicle-notice { background: #e2e5f4; border: 0; border-radius: 16px; color: var(--clay-ink); }
+.reservation-card .seat-policy b { color: var(--clay-blue-dark); }
+.reservation-card .fare-box { border-radius: 18px; background: linear-gradient(145deg, #5d6ac1, #424e9f); box-shadow: var(--clay-shadow-small); }
+.reservation-card .return-fields { background: #e2e5f4; border: 0; border-radius: 18px; }
+.reservation-card .reservation-modes, .reservation-card .trip-switch { background: #dfe2eb !important; border: 0; border-radius: 20px; box-shadow: inset 3px 3px 8px rgba(173, 182, 206, .35); }
+.reservation-card .reservation-modes input:checked + span, .reservation-card .trip-switch input:checked + span { background: var(--clay-orange); border-radius: 15px; box-shadow: var(--clay-shadow-small); }
+.reservation-card .text-button { color: var(--clay-blue-dark); }
+.progress i { border-radius: 10px; background: #d1d6e6; }
+.progress i.active { background: var(--clay-orange); }
+
+.service-catalog, .benefits, .fleet, .how, .tour-packages { background: var(--clay-bg); color: var(--clay-ink); }
+.tour-packages .section-heading h2 { color: var(--clay-ink); }
+.tour-packages .section-heading > p:last-child { color: var(--clay-muted); }
+.service-grid, .price-grid, .tour-grid, .detail-grid { gap: 24px; }
+.tour-grid { background: transparent; }
+.fleet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 900px; align-items: stretch; }
+.service-grid article, .price-card, .tour-grid article, .detail-grid article, .benefit-grid, .fleet-grid article, .faq-list { border: 1px solid rgba(231, 154, 84, .24); border-radius: 24px; background: var(--clay-surface); box-shadow: var(--clay-shadow); }
+.tour-grid article { color: var(--clay-ink); }
+.tour-grid span { color: var(--clay-orange-dark); }
+.tour-grid h3 { color: var(--clay-ink); }
+.tour-grid strong { color: var(--clay-orange-dark); }
+.tour-grid p { color: var(--clay-muted); }
+.tour-grid a { color: var(--clay-orange-dark); }
+.service-grid article:hover, .price-card:hover, .tour-grid article:hover, .detail-grid article:hover { transform: translateY(-5px); box-shadow: 18px 20px 34px rgba(163, 174, 199, .38), -10px -10px 24px rgba(255, 255, 255, .92); }
+.service-grid article i, .detail-icon, .benefit-grid .icon { color: var(--clay-orange-dark); }
+.price-card .button { width: 100%; }
+.price-card li, .fleet-grid li { border-bottom-color: #dfe3ef; }
+.fleet-grid article.featured { background: linear-gradient(145deg, #5d6ac1, #424e9f); border: 0; transform: none; }
+.fleet-grid article.featured p, .fleet-grid article.featured h3, .fleet-grid article.featured li { color: #fff; }
+.car-art { border-radius: 18px; background: #e6e9f4; }
+.featured .car-art { background: rgba(255, 255, 255, .14); }
+.destinations { background: linear-gradient(145deg, #4c59ad, #29377e); }
+.country-cloud { border: 0; border-radius: 24px; overflow: hidden; box-shadow: var(--clay-shadow-small); }
+.country-cloud span { background: rgba(255, 255, 255, .09); border-color: rgba(255, 255, 255, .12); }
+.country-cloud span:hover { background: var(--clay-orange); }
+.how li:before { background: var(--clay-blue); box-shadow: var(--clay-shadow-small); }
+.faq-list { padding: 0 28px; }
+.faq details { border-bottom-color: #dfe3ef; }
+.faq summary span { color: var(--clay-blue); }
+footer { background: #071b2f; }
+.whatsapp-float { border-radius: 18px; box-shadow: var(--clay-shadow); }
+
+@media (min-width: 851px) {
+  .hero-content { max-width: 700px; padding-top: 55px; }
+  .hero h1 { font-size: clamp(50px, 5.4vw, 78px); margin: 14px 0 18px; }
+  .hero-content > p:not(.eyebrow) { max-width: 620px; font-size: 16px; line-height: 1.55; }
+  .hero-actions { margin-top: 23px; }
+}
+
+@media (max-width: 850px) {
+  .site-header { background: #071b2f; }
+  .booking-card { border-radius: 24px; }
+  .reservation-card .form-step { border-radius: 19px; }
+  .service-grid article, .price-card, .tour-grid article, .detail-grid article, .fleet-grid article { border-radius: 20px; }
+  .fleet-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .hero { background-image: url('../images/hero-mobile.png'); background-position: center center; background-size: cover; }
+  .hero:before { transform: none; }
+  .service-catalog { padding: 72px 16px; }
+  .service-catalog .section-heading { margin-bottom: 28px; }
+  .service-catalog .section-heading h2 { font-size: 34px; line-height: 1.12; }
+  .service-catalog .section-heading > p:last-child { font-size: 14px; line-height: 1.6; }
+  .service-grid { grid-template-columns: 1fr; gap: 16px; }
+  .service-grid article { padding: 24px 20px; border-radius: 20px; }
+  .service-grid article i { width: 44px; height: 44px; font-size: 22px; }
+  .service-grid h3 { margin: 17px 0 9px; font-size: 22px; }
+  .service-grid p { min-height: 0; margin-bottom: 18px; font-size: 13px; line-height: 1.65; }
+  .service-grid a { font-size: 12px; }
+  .reservation-card .form-grid { min-width: 0; width: 100%; }
+  .reservation-card .form-grid > .route-panel { width: 100%; min-width: 0; grid-column: 1 / -1; overflow: hidden; }
+  .reservation-card .route-panel > label { min-width: 0; width: 100%; }
+  .reservation-card .route-panel input,
+  .reservation-card .route-panel select { display: block; width: 100%; max-width: 100%; min-width: 0; padding: 12px 11px; font-size: 14px; }
+  .reservation-card .route-panel input::placeholder { text-overflow: ellipsis; }
+  .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; width: 100%; }
+  .hero-actions .button { min-width: 0; padding: 13px 7px; font-size: 10px; letter-spacing: .035em; white-space: nowrap; }
+  .trust-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
+  .trust-row span { min-width: 0; padding: 8px 3px; border-radius: 10px; text-align: center; font-size: 8px; line-height: 1.25; white-space: nowrap; }
+}
